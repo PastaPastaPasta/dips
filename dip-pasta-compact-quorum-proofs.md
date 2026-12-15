@@ -410,8 +410,8 @@ in verified mode MUST NOT silently switch the SDK to trusted mode.
 | Proof or bootstrap HTTP response, after decompression | 1,048,576 bytes |
 | Certificates, including final certificate | 4,096 |
 | Ancestor headers across the whole proof | 4,096 |
-| Merkle leaf count | 100,000 |
-| Merkle siblings | 17 |
+| Merkle leaf count | 262,144 |
+| Merkle siblings | 18 |
 | Transaction blob | 100,000 bytes |
 | Seed commitment blob | 1,024 bytes |
 | Bootstrap records | 16 |
@@ -419,6 +419,11 @@ in verified mode MUST NOT silently switch the SDK to trusted mode.
 
 These limits apply to each response. The amount of history that fits depends on
 how often quorums change and which ChainLocks are available.
+
+The Merkle limits cover every transaction of the largest block the adaptive
+block size limit allows: 8,000,000 bytes hold at most 133,333 transactions of
+the 60-byte minimum, whose tree has 18 levels. A proof of a block of at most
+2,000,000 bytes never has more than 33,333 leaves and 16 siblings.
 
 ## Validation
 
